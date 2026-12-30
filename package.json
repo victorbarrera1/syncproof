@@ -1,0 +1,16 @@
+{
+  "name": "syncproof",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deterministic local lab for intermittent-connectivity order workflows",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "test:browser": "node test/browser.js",
+    "demo": "node scripts/demo.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.51.0"
+  },
+  "license": "MIT"
+}

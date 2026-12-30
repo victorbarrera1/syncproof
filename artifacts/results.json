@@ -1,0 +1,145 @@
+{
+  "browser": "Chromium",
+  "version": "156.0.8078.79",
+  "scenarioCount": 8,
+  "naiveResolved": 3,
+  "resilientResolved": 7,
+  "naiveRate": 0.375,
+  "resilientRate": 0.875,
+  "naiveExtraOrders": 3,
+  "ambiguousReplayScenarios": [
+    {
+      "scenario": "postcommit-timeout",
+      "naiveOrders": 2,
+      "resilientOrders": 1,
+      "resilientDedupes": 1
+    },
+    {
+      "scenario": "http503-after",
+      "naiveOrders": 2,
+      "resilientOrders": 1,
+      "resilientDedupes": 1
+    },
+    {
+      "scenario": "double-replay",
+      "naiveOrders": 2,
+      "resilientOrders": 1,
+      "resilientDedupes": 1
+    }
+  ],
+  "outcomes": [
+    {
+      "scenario": "offline",
+      "naive": {
+        "ok": false,
+        "commits": 0,
+        "attempts": 0
+      },
+      "resilient": {
+        "ok": true,
+        "commits": 1,
+        "attempts": 1,
+        "dedupes": 0
+      }
+    },
+    {
+      "scenario": "precommit-timeout",
+      "naive": {
+        "ok": false,
+        "commits": 0,
+        "attempts": 1
+      },
+      "resilient": {
+        "ok": true,
+        "commits": 1,
+        "attempts": 2,
+        "dedupes": 0
+      }
+    },
+    {
+      "scenario": "postcommit-timeout",
+      "naive": {
+        "ok": true,
+        "commits": 2,
+        "attempts": 2
+      },
+      "resilient": {
+        "ok": true,
+        "commits": 1,
+        "attempts": 2,
+        "dedupes": 1
+      }
+    },
+    {
+      "scenario": "http503-before",
+      "naive": {
+        "ok": false,
+        "commits": 0,
+        "attempts": 1
+      },
+      "resilient": {
+        "ok": true,
+        "commits": 1,
+        "attempts": 2,
+        "dedupes": 0
+      }
+    },
+    {
+      "scenario": "http503-after",
+      "naive": {
+        "ok": true,
+        "commits": 2,
+        "attempts": 2
+      },
+      "resilient": {
+        "ok": true,
+        "commits": 1,
+        "attempts": 2,
+        "dedupes": 1
+      }
+    },
+    {
+      "scenario": "conflict",
+      "naive": {
+        "ok": false,
+        "commits": 0,
+        "attempts": 1
+      },
+      "resilient": {
+        "ok": false,
+        "commits": 0,
+        "attempts": 1,
+        "dedupes": 0
+      }
+    },
+    {
+      "scenario": "double-replay",
+      "naive": {
+        "ok": true,
+        "commits": 2,
+        "attempts": 2
+      },
+      "resilient": {
+        "ok": true,
+        "commits": 1,
+        "attempts": 2,
+        "dedupes": 1
+      }
+    },
+    {
+      "scenario": "reload-recovery",
+      "naive": {
+        "ok": false,
+        "commits": 0,
+        "attempts": 0
+      },
+      "resilient": {
+        "ok": true,
+        "commits": 1,
+        "attempts": 1,
+        "dedupes": 0
+      }
+    }
+  ],
+  "errors": []
+}
